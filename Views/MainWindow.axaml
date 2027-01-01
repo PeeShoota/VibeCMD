@@ -1,0 +1,130 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:VibeCMD.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="680"
+        x:Class="VibeCMD.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="VibeCMD"
+        Width="760"
+        Height="680"
+        MinWidth="560"
+        MinHeight="560"
+        Background="#111315">
+
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Ctrl+Enter" Command="{Binding RunCommand}" />
+        <KeyBinding Gesture="Escape" Command="{Binding CancelCommand}" />
+    </Window.KeyBindings>
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto,*,Auto"
+          Margin="24"
+          RowSpacing="12">
+        <StackPanel Spacing="3">
+            <TextBlock Text="VibeCMD"
+                       FontSize="24"
+                       FontWeight="Bold" />
+            <TextBlock Classes="secondary"
+                       Text="A quiet workspace for Linux commands" />
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Classes="status-banner"
+                Classes.ready="{Binding IsConfigured}"
+                BorderThickness="1"
+                Padding="12,9">
+            <TextBlock Classes="status-text"
+                       Classes.ready="{Binding IsConfigured}"
+                       Text="{Binding Status}"
+                       TextWrapping="Wrap" />
+        </Border>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    Spacing="10">
+            <TextBlock Text="MODE"
+                       Classes="secondary"
+                       VerticalAlignment="Center"
+                       FontSize="11"
+                       FontWeight="Bold" />
+            <RadioButton Content="Build"
+                         GroupName="Mode"
+                         IsChecked="{Binding IsBuildMode}" />
+            <RadioButton Content="Explain"
+                         GroupName="Mode"
+                         IsChecked="{Binding IsExplainMode}" />
+        </StackPanel>
+
+        <TextBlock Grid.Row="3"
+                   Text="Request"
+                   FontWeight="SemiBold"
+                   VerticalAlignment="Bottom" />
+        <TextBox Grid.Row="4"
+                 Text="{Binding Input, UpdateSourceTrigger=PropertyChanged}"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 MinHeight="104"
+                 VerticalAlignment="Stretch"
+                 VerticalContentAlignment="Top"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 PlaceholderText="Describe a task or paste a command/error..." />
+
+        <StackPanel Grid.Row="5"
+                    Orientation="Horizontal"
+                    Spacing="8">
+            <Button Content="Run"
+                    Command="{Binding RunCommand}"
+                    IsDefault="True" />
+            <Button Content="Cancel"
+                    Command="{Binding CancelCommand}"
+                    IsVisible="{Binding IsBusy}" />
+            <TextBlock Text="Working..."
+                       IsVisible="{Binding IsBusy}"
+                       Classes="secondary"
+                       VerticalAlignment="Center" />
+        </StackPanel>
+
+        <Grid Grid.Row="6"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="8">
+            <TextBlock Text="Output"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center" />
+            <Button Grid.Column="1"
+                    Content="Copy Command"
+                    Command="{Binding CopyCommand}" />
+        </Grid>
+
+        <TextBox Grid.Row="7"
+                 Text="{Binding Response}"
+                 IsReadOnly="True"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalContentAlignment="Top"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 PlaceholderText="Your answer will appear here." />
+
+        <Grid Grid.Row="8"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="12">
+            <Border Classes="error-banner"
+                    BorderThickness="1"
+                    Padding="12,9"
+                    IsVisible="{Binding HasError}">
+                <TextBlock Classes="error-text"
+                           Text="{Binding ErrorMessage}"
+                           TextWrapping="Wrap" />
+            </Border>
+            <TextBlock Grid.Column="1"
+                       Text="{Binding CopyStatus}"
+                       Classes="secondary"
+                       VerticalAlignment="Center" />
+        </Grid>
+    </Grid>
+</Window>

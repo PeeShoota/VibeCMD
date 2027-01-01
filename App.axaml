@@ -1,0 +1,107 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="VibeCMD.App"
+             xmlns:local="using:VibeCMD"
+             RequestedThemeVariant="Dark">
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <SimpleTheme />
+
+        <Style Selector="Window">
+            <Setter Property="Background" Value="#111315" />
+            <Setter Property="Foreground" Value="#E7E9EC" />
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="#E7E9EC" />
+        </Style>
+        <Style Selector="TextBlock.secondary">
+            <Setter Property="Foreground" Value="#A7ADB5" />
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#292E34" />
+            <Setter Property="Foreground" Value="#F1F3F5" />
+            <Setter Property="BorderBrush" Value="#454D57" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,8" />
+        </Style>
+        <Style Selector="Button:pointerover">
+            <Setter Property="Background" Value="#414A55" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#778493" />
+        </Style>
+        <Style Selector="Button:pressed">
+            <Setter Property="Background" Value="#566372" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#8796A5" />
+        </Style>
+        <Style Selector="Button:focus">
+            <Setter Property="Background" Value="#343C45" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="BorderBrush" Value="#AAB8C7" />
+        </Style>
+        <Style Selector="Button:disabled">
+            <Setter Property="Background" Value="#24282D" />
+            <Setter Property="Foreground" Value="#A7ADB5" />
+            <Setter Property="BorderBrush" Value="#373D44" />
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#171A1E" />
+            <Setter Property="Foreground" Value="#E7E9EC" />
+            <Setter Property="BorderBrush" Value="#414851" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="CaretBrush" Value="#FFFFFF" />
+            <Setter Property="SelectionBrush" Value="#526478" />
+        </Style>
+        <Style Selector="TextBox:pointerover">
+            <Setter Property="Background" Value="#1C2025" />
+            <Setter Property="Foreground" Value="#F1F3F5" />
+            <Setter Property="BorderBrush" Value="#68737F" />
+        </Style>
+        <Style Selector="TextBox:focus">
+            <Setter Property="BorderBrush" Value="#AAB8C7" />
+            <Setter Property="Foreground" Value="#FFFFFF" />
+        </Style>
+        <Style Selector="RadioButton">
+            <Setter Property="Foreground" Value="#C2C7CE" />
+            <Setter Property="Padding" Value="8,5" />
+        </Style>
+        <Style Selector="RadioButton:pointerover">
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="Background" Value="#292E34" />
+        </Style>
+        <Style Selector="RadioButton:pressed">
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="Background" Value="#566372" />
+        </Style>
+        <Style Selector="RadioButton:checked">
+            <Setter Property="Foreground" Value="#FFFFFF" />
+            <Setter Property="Background" Value="#343C45" />
+        </Style>
+        <Style Selector="Border.status-banner">
+            <Setter Property="Background" Value="#302719" />
+            <Setter Property="BorderBrush" Value="#70592E" />
+        </Style>
+        <Style Selector="Border.status-banner.ready">
+            <Setter Property="Background" Value="#1B2921" />
+            <Setter Property="BorderBrush" Value="#3A624A" />
+        </Style>
+        <Style Selector="TextBlock.status-text">
+            <Setter Property="Foreground" Value="#F0C879" />
+        </Style>
+        <Style Selector="TextBlock.status-text.ready">
+            <Setter Property="Foreground" Value="#B4E0C2" />
+        </Style>
+        <Style Selector="Border.error-banner">
+            <Setter Property="Background" Value="#321D20" />
+            <Setter Property="BorderBrush" Value="#754147" />
+        </Style>
+        <Style Selector="TextBlock.error-text">
+            <Setter Property="Foreground" Value="#FFC0C4" />
+        </Style>
+    </Application.Styles>
+</Application>
