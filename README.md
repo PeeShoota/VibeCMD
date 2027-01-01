@@ -100,7 +100,3 @@ Refresh your desktop database if needed:
 update-desktop-database ~/.local/share/applications
 
 ```
-
-## License
-
-Add your preferred license here (for example, MIT).
