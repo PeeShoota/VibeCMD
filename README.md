@@ -93,7 +93,7 @@ EOF
 update-desktop-database ~/.local/share/applications
 
 ```
-
+For the Icon, use the vibecmd.png in your cloned repository and place it into ~/.local/share/icons.
 Refresh your desktop database if needed:
 
 ```
