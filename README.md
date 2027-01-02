@@ -69,9 +69,9 @@ The debug binary will be produced at:
 
 ## Usage
 
-1. Launch **VibeCMD** from your application launcher or terminal.
+1. Launch **VibeCMD** by pasting this into your preferred Terminal `~/VibeCMD/bin/Debug/net11.0/VibeCMD`.
 
-2. Confirm the status banner shows your API key loaded from `~/groqapi.txt`.
+2. Once the GUI loads, confirm the status banner shows your API key loaded from `~/groqapi.txt`.
 
 3. Choose **Build** (describe what you want to do) or **Explain** (paste a command to inspect).
 
@@ -81,7 +81,7 @@ The debug binary will be produced at:
 
 ## Desktop Launcher (`.desktop`)
 
-Save the following entry to `~/.local/share/applications/vibecmd.desktop` (with a `512x512` icon placed at `~/.local/share/icons/vibecmd.png`):
+Save the following entry to `~/.local/share/applications/vibecmd.desktop` (with the `512x512` icon provided in the repository, placed at `~/.local/share/icons/vibecmd.png`):
 
 ```
 mkdir -p ~/.local/share/applications && cat << 'EOF' > ~/.local/share/applications/vibecmd.desktop
@@ -96,10 +96,8 @@ Terminal=false
 Categories=Utility;Development;
 StartupNotify=true
 EOF
-update-desktop-database ~/.local/share/applications
 
 ```
-For the Icon, use the vibecmd.png in your cloned repository and place it into ~/.local/share/icons.
 Refresh your desktop database if needed:
 
 ```
