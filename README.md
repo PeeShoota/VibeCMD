@@ -2,7 +2,7 @@
 
 A stateless, minimalist, monochrome Linux command utility built with C# and Avalonia (`SimpleTheme`), designed for a keyboard-first workflow and floating windows (including Niri without client-side decorations).
 
-> **Environment Note:** VibeCMD has only been tested on **Manjaro / Arch Linux**. Other distributions or window managers may work, but are untested.
+> **Environment Note:** VibeCMD has been tested on **Manjaro / Arch (Bare Metal)** and **Fedora 44 Workstation (VM)**. Other distributions or window managers may work, but are untested.
 >
 > **When following this guide:** Replace any references within the commands to ‘youruser’ with the actual user you are using before executing them, though this should be obvious.
 
@@ -44,6 +44,12 @@ On the tested **Manjaro / Arch** base, install .NET and git with `pacman`:
 sudo pacman -S git dotnet
 
 ```
+On the **Fedora 44+** base, install .NET and git with `dnf`:
+
+```
+sudo dnf install git dotnet dotnet-sdk-11.0
+
+```
 
 Clone the repository and build the project:
 
@@ -57,7 +63,7 @@ dotnet build
 The debug binary will be produced at:
 
 ```
-/home/youruser/Projects/VibeCMD/VibeCMD/bin/Debug/net11.0/VibeCMD
+/home/youruser/VibeCMD/bin/Debug/net11.0/VibeCMD
 
 ```
 
@@ -83,8 +89,8 @@ mkdir -p ~/.local/share/applications && cat << 'EOF' > ~/.local/share/applicatio
 Type=Application
 Name=VibeCMD
 Comment=Minimalist AI-powered Linux command builder and explainer
-Exec=/home/youruser/Projects/VibeCMD/VibeCMD/bin/Debug/net11.0/VibeCMD
-Path=/home/youruser/Projects/VibeCMD/VibeCMD/bin/Debug/net11.0
+Exec=/home/youruser/VibeCMD/bin/Debug/net11.0/VibeCMD
+Path=/home/youruser/VibeCMD/bin/Debug/net11.0
 Icon=/home/youruser/.local/share/icons/vibecmd.png
 Terminal=false
 Categories=Utility;Development;
