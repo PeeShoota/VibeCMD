@@ -41,7 +41,7 @@ VibeCMD talks to an OpenAI-compatible chat completions endpoint (Groq) and defau
 On the **Arch** base, install .NET and git with `pacman`:
 
 ```
-sudo pacman -S git dotnet
+sudo pacman -S git dotnet-sdk
 
 ```
 On the **Fedora (44 and above)** base, install .NET and git with `dnf`:
