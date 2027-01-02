@@ -44,10 +44,10 @@ On the tested **Manjaro / Arch** base, install .NET and git with `pacman`:
 sudo pacman -S git dotnet
 
 ```
-On the **Fedora 44+** base, install .NET and git with `dnf`:
+On the **Fedora (44 and above)** base, install .NET and git with `dnf`:
 
 ```
-sudo dnf install git dotnet dotnet-sdk-11.0
+sudo dnf install git dotnet-sdk-11.0
 
 ```
 
