@@ -2,7 +2,7 @@
 
 A stateless, minimalist, monochrome Linux command utility built with C# and Avalonia (`SimpleTheme`), designed for a keyboard-first workflow and floating windows (including Niri without client-side decorations).
 
-> **Environment Note:** VibeCMD has been tested on **Manjaro / Arch (Bare Metal)** and **Fedora 44 Workstation (VM)**. Other distributions or window managers may work, but are untested.
+> **Environment Note:** VibeCMD has been tested on **Arch (Specifically Manjaro on Bare Metal)** and **Fedora 44 Workstation (Virtual Machine in GNOME Boxes)** by me. Other distributions or window managers may work, but are untested.
 >
 > **When following this guide:** Replace any references within the commands to ‘youruser’ with the actual user you are using before executing them, though this should be obvious.
 
@@ -38,7 +38,7 @@ VibeCMD talks to an OpenAI-compatible chat completions endpoint (Groq) and defau
 
 ## Prerequisites & Building
 
-On the tested **Manjaro / Arch** base, install .NET and git with `pacman`:
+On the **Arch** base, install .NET and git with `pacman`:
 
 ```
 sudo pacman -S git dotnet
